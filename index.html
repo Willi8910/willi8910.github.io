@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>William Lie, backend engineer</title>
+<meta name="description" content="Senior backend engineer for AI-powered products. Python, Go and Ruby on Rails.">
+<link rel="canonical" href="https://willi8910.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willi8910.github.io/">
+<meta property="og:title" content="William Lie, senior backend engineer">
+<meta property="og:description" content="AI agents, live truck ETAs and shift scheduling. See how they work.">
+<meta property="og:image" content="https://willi8910.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#141617);--ink:light-dark(#1c1f21,#e9eae8);--dim:light-dark(#5b6165,#a5abae);--line:light-dark(#d8dbdb,#363a3c);--soft:light-dark(#eff1f0,#1e2122);--acc:light-dark(#17645f,#7cc8c0);--field:#154b48;--late:#ffc2ae}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,.num{font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:clamp(24px,2.5vw,32px)}
+.num{font-variant-numeric:tabular-nums}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;border-top:10px solid var(--ink);padding:10px max(5vw,16px)}
+nav b{margin-right:auto;font-stretch:112%}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:700 16px/1.1 Archivo,Arial,sans-serif;border:2px solid currentColor;background:none;color:inherit;text-decoration:none}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.where,.cap{color:var(--dim);font-size:15px}
+.txt{display:grid;gap:14px;align-content:center;justify-items:start}
+
+.hero{padding-block:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.me{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.me span{flex:none;width:112px;border-radius:50%;overflow:hidden;background:#dbe5e2;isolation:isolate}
+.me img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.me p{font-size:16px;line-height:1.45;color:var(--dim)}.me b{color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+.eta{background:var(--field);color:#fff;padding-block:clamp(30px,4vw,56px)}
+.eta .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:28px 56px;align-items:center}
+.eta h2{font-size:clamp(25px,2.7vw,36px);margin-bottom:14px}
+.road{--w:clamp(76px,15vw,190px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-left:var(--w)}
+.road:before{content:"";position:absolute;left:0;right:14%;top:17px;height:6px;background:#ffffff59}
+.lead{position:absolute;left:0;top:1px;width:calc(var(--w) - 8px);height:36px}
+.lead svg{position:absolute;width:clamp(38px,5vw,58px);height:auto;left:calc(var(--p,.6)*(100% - clamp(38px,5vw,58px)));transition:left .35s}
+.lead path{fill:#fff;stroke:#fff;stroke-width:2}
+.lost .lead path{fill:var(--field);stroke-dasharray:4 3}
+.stop i{display:block;position:relative;width:28px;height:28px;margin:6px 0 14px;border-radius:50%;background:#fff;border:6px solid var(--field);transition:background .3s}
+.stop .num{font-size:clamp(23px,3.7vw,47px)}
+.stop p{font-size:15px}.stop p:last-child{font-weight:700;font-size:16px}
+.stop.l i{background:var(--late)}.stop.l .num,.stop.l p:last-child{color:var(--late)}
+.lost .stop .num{opacity:.72}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center;margin-top:20px}
+.ctl label{font-weight:700}
+.ctl input{display:block;width:100%;height:44px;margin:0;accent-color:#fff;cursor:pointer}
+.ctl input:disabled{opacity:.45;cursor:default}
+.how{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px}.how h3{grid-column:1/-1;margin:0}.how p+h3{margin-top:18px}.how p{margin:0;font-size:17px}
+.cv{align-self:center;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.say{font-weight:700;min-height:3.1em;margin-top:12px}
+.note{font-size:14px;max-width:80ch}
+
+.bids{background:var(--soft)}
+.bids .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bid{display:block;text-align:left;background:var(--bg);border:2px solid var(--line);padding:20px;transition:border-color .2s}
+.bid:hover{border-color:var(--ink)}
+.bid[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.bid .num{display:block;font-size:clamp(28px,3vw,38px);margin:6px 0 14px}
+.track{display:flex;height:14px;background:var(--soft);margin-bottom:14px}
+.track i{background:var(--ink);transition:width .45s}
+.track i+i{background:repeating-linear-gradient(135deg,var(--acc) 0 5px,transparent 5px 9px);transition:width .45s}
+.ok .track i+i{background:var(--acc)}
+.bid dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:16px}
+.bid dd{margin:0;text-align:right;color:var(--dim)}
+.bid .gap{color:var(--acc);font-weight:700}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-items:center;margin:22px 0 14px}
+.bar p{font-weight:700;max-width:70ch}
+
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 64px;align-items:center}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{position:relative;height:262px;padding:0;background:var(--soft);border:2px solid transparent;text-align:center;font-weight:700}
+.day:hover{border-color:var(--ink)}
+.day b{position:absolute;inset:8px 0 auto}
+.day span{position:absolute;left:8px;right:8px;display:grid;place-items:center;font-size:clamp(13px,1.4vw,16px);transition:opacity .3s,transform .3s}
+.day .o{top:42px;height:124px;background:var(--ink);color:var(--bg)}
+.day .n{top:98px;height:138px;background:var(--acc);color:var(--bg);opacity:0;transform:translateY(16px)}
+.day[aria-pressed=true] .n{opacity:1;transform:none}
+.day[aria-pressed=true] .o{background:none;color:var(--dim);outline:2px dashed var(--dim);outline-offset:-2px;place-items:start center;padding-top:14px}
+.strip{border-top:4px solid var(--ink);margin-top:clamp(44px,6vw,80px);padding-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 64px}
+
+.qz{background:#0e0f10;color:#f0f1ef;--dim:#a8adaf;overflow:hidden}
+.qz .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:center}
+.qz .two{margin-top:clamp(36px,5vw,64px);padding-top:clamp(36px,5vw,64px);border-top:1px solid #3d3d3d}
+.qz .wide{display:block}.qz .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 64px;align-items:end;margin-bottom:30px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;background:none;border:1px solid #5a5f61;font-weight:700;font-size:16px}
+.tabs [aria-pressed=true]{background:#f0f1ef;color:#0e0f10}
+.app{--bg:#16181d;--panel:#1c1f26;--hover:#2a2f39;--active:#303644;--border:#2c313b;--text:#d6d9e0;--muted:#a6acb8;--faint:#9ea5b2;--accent:#61afef;--wait:#e5c07b;--done:#98c379;--bad:#f0868e;position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);height:560px;background:var(--bg);color:var(--text);border:1px solid #3a404c;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px #0009;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app button{font:inherit;color:inherit;background:none;border:0;text-align:left}
+.app p{max-width:none}#dlg,#toast{position:absolute}#dlg:not(:empty){inset:0;z-index:3}#toast:not(:empty){inset:0;z-index:4;pointer-events:none}
+.sb{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--border)}
+.hd{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;color:var(--muted);font-weight:600;flex:none}
+.hd i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.hd i+i{background:#febc2e}.hd i+i+i{background:#28c840;margin-right:8px}
+.tl{display:flex;align-items:center;min-height:38px;padding:0 12px 6px;flex:none}
+.app .apill{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid currentColor;border-radius:16px;color:var(--wait);font-size:13px}
+.app .apill.dn{color:var(--done)}.apill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.app .apill:hover{background:var(--hover)}
+.sec{flex:1;overflow:auto;padding:0 8px 8px}
+.app .sh{display:flex;align-items:center;gap:6px;width:100%;min-height:32px;padding:4px 6px 0;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.sh em{font-style:normal;color:var(--faint)}.sh u{text-decoration:none;width:10px;transition:transform .12s}.sh[aria-expanded=true] u{transform:rotate(90deg)}
+.sh strong{background:var(--wait);color:#1d2026;border-radius:8px;padding:0 6px;font-size:11px;letter-spacing:0}
+.tab{display:grid;grid-template-columns:9px minmax(0,1fr);gap:9px;padding:6px 8px;border-radius:6px;position:relative}
+.tab:hover{background:var(--hover)}.tab.active{background:var(--active)}
+.app .hit{position:absolute;inset:0;width:100%;border-radius:6px}
+.tab .l1,.tab .l2{display:flex;align-items:center;gap:6px}
+.tab .l1 span:first-child,.tab .l2 span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab.unseen .l1 span:first-child{font-weight:600}
+.l1 svg{width:13px;height:13px;flex:none}.l1 time{color:var(--faint);font-size:12px}
+.l2{color:var(--muted);font-size:13px}
+.app .chg{position:relative;min-height:26px;flex:none;font-size:12px;padding:2px 4px;border-radius:4px;font-variant-numeric:tabular-nums}.app .chg:hover{background:#ffffff1a}
+.plus{color:var(--done)}.minus{color:var(--bad);margin-left:4px}
+.dot{width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--accent)}
+.dot.working{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.dot.waiting{background:var(--wait);box-shadow:0 0 0 3px #e5c07b33}.dot.done{background:var(--done)}
+.mn{display:flex;flex-direction:column;min-height:0;position:relative}
+.top{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;border-bottom:1px solid var(--border);flex:none}
+.bids .top{min-height:0;padding:0;border:0}
+.top>div{flex:1}.top small{color:var(--faint);font-size:12px;margin-left:8px}
+.top .br{display:inline-block;margin-top:3px;font-size:12px;padding:0 6px;border-radius:4px;background:#98c3791a;color:var(--done)}
+.app .cb{border:1px solid var(--border);border-radius:6px;min-height:34px;padding:0 11px;color:var(--muted);font-size:13px;white-space:nowrap}.app .cb:hover{background:var(--hover);color:var(--text)}
+.log{flex:1;min-height:0;overflow:auto;padding:16px;font:14px/1.65 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.log div{white-space:pre-wrap;min-height:.8em}.log .m{color:var(--faint)}.log .u{font-weight:600;color:#fff;margin:10px 0}
+.log .t:before{content:"\25CF\00A0";color:var(--done)}.log .r{color:var(--faint);padding-left:18px}.log .sp{color:#d97757}.log .q{color:var(--wait);margin-top:12px}
+.app .op{display:block;width:100%;min-height:32px;padding:2px 6px;border-radius:4px;color:var(--faint);font:inherit}.app .op.on,.app .op:hover{color:var(--accent);background:#61afef14}
+.log .cur{display:inline-block;width:9px;height:17px;min-height:0;background:var(--accent)}
+.paste{border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-top:12px}
+.app .pb{background:#61afef22;border:1px solid var(--accent);border-radius:6px;padding:6px 14px;min-height:36px;font-family:inherit}
+.app .pb.pl{background:none;border-color:var(--border)}
+.dlg{position:absolute;inset:0;z-index:3;background:#0009;display:grid;place-items:center;padding:18px}
+.dlg>div{display:flex;flex-direction:column;width:100%;max-width:860px;height:100%;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.dh{padding:12px 14px;color:var(--muted);border-bottom:1px solid var(--border)}.dh b{color:var(--text)}
+.db{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr)}
+.df{border-right:1px solid var(--border);padding:6px}.df div{display:flex;gap:8px;background:var(--active);border-radius:5px;padding:7px 8px;font-size:13px}.df span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}.df div>span:first-child{color:var(--wait);font-weight:600}
+.dv{overflow:auto;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg)}
+.hk{padding:5px 10px;background:#61afef14;color:var(--accent)}
+.app .dr{display:grid;grid-template-columns:36px 36px minmax(0,1fr);width:100%;font:inherit;padding:2px 0}
+.dr span{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.dr span:nth-child(-n+2){color:var(--faint);text-align:right}
+.dr:hover span:nth-child(-n+2){color:var(--accent)}.dr.add{background:#98c3791c!important}.dr.del{background:#e06c751c!important}
+.cm{margin:5px 12px 7px 42px;padding:8px 10px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;background:var(--panel);font:14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}
+.cm textarea{display:block;width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:7px;resize:vertical}
+.cm div{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.dq{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 12px;padding:9px 14px;border-top:1px solid var(--border)}.dq span{flex:1 1 180px;color:var(--muted);font-size:13px}
+.toast{position:absolute;left:50%;top:62px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:8px;background:#22262e;border:1px solid var(--border);width:max-content;max-width:90%}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:12px}.foot .cap{margin:0}
+.foot button{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#a8adaf;font-size:15px;padding:0}
+.vid{position:relative}
+.vid video{display:block;width:100%;height:auto;border:1px solid #3d4143;border-radius:10px}
+.play{position:absolute;inset:0;width:100%;border:0;background:#0000;display:grid;place-items:center}
+.play span{display:flex;align-items:center;gap:12px;background:#f0f1ef;color:#0e0f10;font-weight:700;padding:14px 22px;border-radius:40px;box-shadow:0 6px 24px #000a}
+.play span:before{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#0e0f10}
+.cap{margin-top:12px}
+[hidden]{display:none!important}
+
+.job{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.5fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}
+.job span{color:var(--dim)}
+#path h2{margin-bottom:28px}
+.job.s{padding-block:12px}
+.sk{border-top:4px solid var(--ink);margin-top:40px;padding-top:22px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 32px}
+.sk p{max-width:90ch}
+.end{background:var(--field);color:#fff}
+.end .in{display:grid;gap:20px}
+.mail{font-size:clamp(20px,4.4vw,52px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;overflow-wrap:anywhere}
+.end nav{border:0;padding:0}
+@media(max-width:1240px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.hero .in,.eta .in,.bids .top,.case,.strip,.qz .in,.qz .intro,.job,.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr);gap:10px}.bid{padding:16px}.ctl,.bar{grid-template-columns:minmax(0,1fr)}.ctl .btn,.bar .btn{justify-self:start}.app{grid-template-columns:minmax(0,1fr);height:auto}.sb{border-right:0;border-bottom:1px solid var(--border)}.mn{height:400px}.dlg{padding:8px}.db{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.df{border:0}.cm{margin-left:10px}nav b{width:100%}nav{gap:0 16px;font-size:16px}.day{height:250px}.week{gap:5px}.day span{left:2px;right:2px}.tabs{flex-wrap:nowrap}.tabs button{padding:0 10px;font-size:15px;flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><b>William Lie</b><a href="#eta">Work</a><a href="#quazar">Open source</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
+<main>
+<section class="band hero"><div class="in">
+  <h1>Senior backend engineer for <span style="white-space:nowrap">AI-powered</span> products</h1>
+  <div><div class="me"><span><img src="william.jpg" width="300" height="300" alt="Portrait of William Lie"></span><p><b>William Lie</b><br>Surabaya, Indonesia (UTC+7)<br>Remote with US and Singapore companies since 2022<br><b>Open to remote roles and selected freelance projects</b></p></div>
+    <p>I'm a backend engineer with 7+ years' experience, working in Python, Go and Ruby on Rails. At <a href="https://www.getboon.ai">Boon.AI</a> I build AI agent skills for construction teams and live ETAs for trucking. Before that, I built backend systems at <a href="https://hubble.build">Hubble.Build</a> and <a href="https://chartrequest.com">Chart Request</a>.</p>
+    <div class="act"><a class="btn on" href="#eta">Try the work</a><a class="btn" href="mailto:williamlie8910@gmail.com">Email me</a><a class="cv" href="mailto:williamlie8910@gmail.com?subject=CV%20request">Ask for my CV</a></div>
+  </div>
+</div></section>
+
+<section class="band eta" id="eta" aria-labelledby="rt"><div class="in">
+  <div><h2 id="rt">Spotting a late truck before it's late</h2>
+    <p>The next stop can look fine while a later one is already slipping. I'm the main developer of the core engine at Boon.AI that checks every remaining stop against live GPS. It's live with several trucking carriers.</p></div>
+  <div><div class="road"><div class="lead"><svg viewBox="-2 -2 64 40" aria-hidden="true"><path d="M0 2h38v26H0zM41 9h10l8 9v10H41z"/><g fill="#fff" stroke="var(--field)" stroke-width="3"><circle cx="11" cy="29" r="6"/><circle cx="48" cy="29" r="6"/></g></svg></div><div id="stops" style="display:contents">
+    <div class="stop"><i></i>Stop 1<div class="num">10:20</div><p>Due 10:30</p><p>On time</p></div>
+    <div class="stop"><i></i>Stop 2<div class="num">12:55</div><p>Due 13:00</p><p>On time</p></div>
+    <div class="stop l"><i></i>Stop 3<div class="num">15:50</div><p>Due 15:45</p><p>5 min late</p></div></div></div>
+    <div class="ctl"><div><label for="delay">Delay the truck: <output id="dv" for="delay">15 min</output></label><input type="range" id="delay" min="0" max="45" step="5" value="15"></div><button class="btn" id="gps">Lose GPS signal</button></div>
+    <p class="say" id="esay" aria-live="polite">Stop 3 is already late, while the next stop still looks fine.</p>
+    <p class="note">Simplified example with made-up times.</p></div>
+  <div class="how"><h3>The hard part was matching the data</h3>
+    <p>Orders live in the carrier's dispatch system and truck positions in a separate GPS system. Nothing reliably links the two, and one order can span several trips.</p>
+    <p>So each dispatch system got default queries that return data in one common format, and a carrier can have its own version. One shared worker then matches trips and calculates ETAs.</p>
+    <p>It isn't fully generic. A few rules remain per dispatch system, and a teammate built a separate version for one.</p>
+    <h3>When the data is wrong</h3>
+    <p>Carriers' records contain human errors. ETAs are recalculated on a schedule, so corrections are picked up automatically.</p>
+    <p>If GPS goes quiet, the ETA uses the last logged position and shows when it was logged.</p>
+    <p>We find wrong matches by checking with carriers and with a QA page a teammate built. I worked on the stop-matching fixes.</p></div></div></section>
+
+<section class="band bids" id="work"><div class="in">
+  <div class="top"><div class="txt"><h2>Which bid is cheapest?</h2><p class="where">Bid comparison and AI agent skill, Boon.AI. Ruby on Rails, Python, OpenClaw</p></div>
+  <p>Four companies quote for the same job, but they don't all include the same work. On top of Boon's bid reader, I built the comparison that levels them and the skill that lets an AI agent run it. Pick the one you'd choose.</p></div>
+  <div class="cards" id="cards"></div>
+  <div class="bar"><button class="btn on" id="lvl">Level the bids</button><p id="bsay" aria-live="polite">Quotes as received. A is the lowest.</p></div>
+  <p class="cap">Scripted example with made-up numbers, no AI running here. In the real one, AI reads the documents and plain code does the maths. A missing item gets the median of the other bids, and only counts once a person accepts it.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="case"><div class="txt"><h3>A year of shifts from one rule</h3><p class="where">Hubble.Build. Ruby on Rails, PostgreSQL, Sidekiq</p>
+    <p>“Every weekday, 8 to 5” is simple until a second schedule overlaps it. I designed the engine that settles the conflicts. Running it twice creates no duplicates. Tap a day to add or remove a newer schedule, then run the job twice.</p>
+    <button class="btn" id="rerun">Run the job</button><p id="ssay" aria-live="polite"><b>Newer schedule on Wed and Thu. The newer one wins.</b></p></div>
+  <div><div class="week" id="week"></div><p class="cap">Simplified example.</p></div></div>
+  <div class="strip"><div class="txt"><h3>Making slow systems faster</h3><p class="where">Hubble.Build and Chart Request</p></div>
+    <p>At Hubble.Build, I got a slow bulk-update API to respond in under 0.2 seconds by profiling it and skipping unchanged data. At Chart Request, I made the system up to 21% faster, helping resolve recurring peak-hour outages.</p></div>
+  <div class="strip"><div class="txt"><h3>Showing customers what drives their AI bill</h3><p class="where">Boon.AI. AI gateway, PostgreSQL</p></div>
+    <p>I built tracking that ties AI usage to the skill and the user behind it. The counting runs separately from the AI call. <b>Customers can now see what drives much of their AI cost.</b></p></div>
+</div></section>
+
+<section class="band qz" id="quazar"><div class="in wide">
+  <div class="intro"><div class="txt"><h2>Quazar, a terminal for running many coding agents</h2><a class="btn" href="https://github.com/Willi8910/quazar">View Quazar on GitHub</a></div>
+    <div class="txt"><p>Run several AI coding agents at once and it's easy to miss the one waiting for you. Quazar shows who needs an answer and takes you there.</p>
+    <p>Open source, 5 MB, for macOS and Windows. Built with Tauri, TypeScript and React.</p></div></div>
+  <div class="tabs" id="tabs"><button aria-pressed="true" data-t="mini">Try it here</button><button aria-pressed="false" data-t="real">Watch the real app</button></div>
+  <div id="mini"><div class="app" id="app" role="group" aria-label="Quazar simulation">
+    <div class="sb"><div class="hd"><i></i><i></i><i></i>Quazar</div><div class="tl" id="tl" aria-live="polite"></div><div class="sec" id="sec"></div></div>
+    <div class="mn"><div class="top" id="top"></div><div class="log" id="log" tabindex="0" aria-label="Terminal"></div></div>
+    <div id="dlg"></div><div id="toast" role="status"></div></div>
+    <div class="foot"><p class="cap">Scripted simulation of the real interface, no AI running. Answer an agent, or click its green and red numbers to review the code.</p><button id="again">Restart the simulation</button></div></div>
+  <div id="real" hidden><div class="vid"><video controls playsinline preload="metadata" poster="quazar.jpg" width="1280" height="720" src="quazar.mp4" aria-label="Quazar demo"></video></div><p class="cap">26-second demo with sample projects. Has sound.</p></div>
+</div>
+<div class="in two">
+  <div class="txt"><h3>Succulent Identifier, a plant app with its own image model</h3>
+    <p>Drop in a photo and it names the plant, writes a care guide and answers questions. A Go API ties together a Python image model I fine-tuned, an OpenAI chat assistant and PostgreSQL.</p>
+    <a class="btn" href="https://github.com/Willi8910/succulent_identifier">View Succulent Identifier on GitHub</a></div>
+  <div><div class="vid"><video controls playsinline preload="metadata" poster="succulent.jpg" width="1280" height="640" src="succulent.mp4" aria-label="Succulent Identifier demo"></video></div><p class="cap">20-second screen recording. No sound.</p></div>
+</div></section>
+
+<section class="band" id="path"><div class="in"><h2>Experience and education</h2>
+  <div class="job"><span>2025 to now</span><div><b>Software Engineer</b><br>Boon.AI, San Mateo (remote)</div><p>Main developer of the core truck ETA engine. Also integrations for an agent platform with dozens of paying business customers, LLM usage tracking, and one-click schedule linking for construction drawings. I write design proposals, run sprint planning and work directly with clients.</p></div>
+  <div class="job"><span>2023 to 2025</span><div><b>Senior Backend Engineer</b><br>Hubble.Build, Singapore (remote)</div><p>Shift scheduling, attendance analytics on AWS, and a Go onboarding service used by thousands of companies. I also hosted standups and managed sprint tasks for junior engineers.</p></div>
+  <div class="job"><span>2022 to 2023</span><div><b>Senior Software Engineer</b><br>Chart Request, Atlanta (remote)</div><p>Healthcare records platform. Performance work and feature development.</p></div>
+  <div class="job s"><span>2020 to 2022</span><b>Software Engineer, freelance</b><p>Automatic billing matched to bank transactions, and a multi-tenant service.</p></div>
+  <div class="job s"><span>2019 to 2020</span><b>Web Developer, Danaprospera</b><p>Role-based access, payments and email integrations.</p></div>
+  <div class="job s"><span>2015 to 2019</span><b>BSc, Computer Engineering, University of Surabaya (UBAYA)</b></div>
+  <div class="sk"><b>Tools I use</b><p>Python, Django, Go, Ruby on Rails, TypeScript, PostgreSQL, Redis, Sidekiq, RabbitMQ, AWS, Docker, GitHub Actions, OpenTelemetry, Grafana, OpenAI API, Claude Code</p></div>
+</div></section>
+</main>
+
+<footer class="band end" id="contact"><div class="in">
+  <h2>Working on something like this?</h2>
+  <p>Hiring for a remote role, or need help with a slow backend, an integration or an AI feature? A few lines about the problem is enough to start.</p>
+  <a class="mail" href="mailto:williamlie8910@gmail.com">williamlie8910@gmail.com</a>
+  <nav aria-label="Profiles"><a href="https://github.com/Willi8910">GitHub</a><a href="https://www.linkedin.com/in/williamlie8910/">LinkedIn</a></nav>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorAll(q)];
+
+// Truck
+const stops=[[605,630],[760,780],[935,945]],hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+let lost=false;
+const truck=()=>{const d=+$('delay').value,late=stops.map(([e,u])=>e+d-u);
+ $('dv').textContent=d+' min';$('eta').style.setProperty('--p',1-d/45);
+ $('eta').classList.toggle('lost',lost);$('delay').disabled=lost;
+ $('gps').textContent=lost?'Restore GPS signal':'Lose GPS signal';
+ all('.stop').forEach((el,i)=>{el.classList.toggle('l',late[i]>0);
+  el.querySelector('.num').textContent=hm(stops[i][0]+d);
+  el.querySelector('p:last-child').textContent=(lost?'Last known: ':'')+(late[i]>0?late[i]+' min late':lost?'on time':'On time')});
+ $('esay').textContent=lost?'No GPS signal. ETAs now use the last position, logged at 9:40.'
+  :late[0]>0?'Every stop is late now. The warning came at stop 3, much earlier.'
+  :late[1]>0?'Stops 2 and 3 are late, while the next stop still looks fine.'
+  :late[2]>0?'Stop 3 is already late, while the next stop still looks fine.'
+  :'Every stop is on time. Try adding a delay.'};
+$('delay').oninput=truck;$('gps').onclick=()=>{lost=!lost;truck()};truck();
+
+// Bids
+const bids=[['A',48200,{}],['B',53000,{Permits:3000,Disposal:4500}],['C',51000,{Permits:2800}],['D',54500,{Permits:3200,Disposal:4900}]],items=['Permits','Disposal'];
+// A missing item gets the median of the prices the other companies gave for it.
+const median=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const gap=(b,k)=>k in b[2]?0:median(bids.filter(o=>k in o[2]).map(o=>o[2][k]));
+let step=0,pick=null;const usd=n=>'$'+n.toLocaleString('en-US');
+const add=b=>items.reduce((a,k)=>a+gap(b,k),0);
+$('cards').innerHTML=bids.map(b=>`<button class="bid" data-b="${b[0]}"><b>Company ${b[0]}</b><span class="num"></span><div class="track"><i></i><i></i></div><dl></dl></button>`).join('');
+const level=()=>{$('cards').classList.toggle('ok',step==2);
+ all('.bid').forEach((el,i)=>{const b=bids[i],x=step?add(b):0;
+  el.setAttribute('aria-pressed',pick==b[0]);
+  el.querySelector('.num').textContent=usd(b[1]+(step==2?x:0));
+  const [q,g]=all('.track i',el);q.style.width=b[1]/600+'%';g.style.width=x/600+'%';
+  el.querySelector('dl').innerHTML=items.map(k=>{const v=gap(b,k);
+   return`<dt>${k}</dt><dd${step&&v?' class="gap"':''}>${!step?'?':v?(step==1?'Missing, +':'+')+usd(v):'Has '+usd(b[2][k])}</dd>`}).join('')});
+ $('lvl').textContent=['Level the bids','Accept the suggested costs','Start again'][step];
+ $('bsay').textContent=step==0?(pick?`You picked ${pick}. ${pick=='A'?'It has the lowest price. ':''}But does every quote cover the same work?`:'Quotes as received. A is the lowest.')
+  :step==1?'A and C left work out. Each suggested cost is the median of the other quotes. Nothing counts until you accept it.'
+  :(pick=='B'?'Good pick. ':'')+'For the same work, B is the cheapest and A costs the most.'};
+all('.bid').forEach(el=>el.onclick=()=>{pick=el.dataset.b;level()});
+$('lvl').onclick=()=>{step=(step+1)%3;if(!step)pick=null;level()};level();
+
+// Shifts
+const days=['Mon','Tue','Wed','Thu','Fri'],on=new Set([2,3]);
+$('week').innerHTML=days.map(d=>`<button class="day" aria-label="${d}: newer schedule"><b>${d}</b><span class="o">8 to 5</span><span class="n">12 to 9</span></button>`).join('');
+const say=t=>$('ssay').innerHTML='<b>'+t+'</b>';
+const week=()=>all('.day').forEach((el,i)=>el.setAttribute('aria-pressed',on.has(i)));
+all('.day').forEach((el,i)=>el.onclick=()=>{on.has(i)?on.delete(i):on.add(i);week();
+ const n=days.filter((_,k)=>on.has(k));say(n.length?`Newer schedule on ${n.join(', ')}. The newer one wins.`:'Only the original schedule. No conflicts.')});
+const saved=new Map; // one shift per day, so a rerun can't create duplicates
+$('rerun').onclick=()=>{let made=0,moved=0;days.forEach((d,i)=>{const h=on.has(i)?'12 to 9':'8 to 5';if(!saved.has(d))made++;else if(saved.get(d)!=h)moved++;saved.set(d,h)});
+ const same=days.length-made-moved;say(made?`${made} shifts created. Now run it again.`:moved?`${moved} updated, ${same} unchanged, still ${saved.size} shifts.`:`Nothing to do. Still ${saved.size} shifts, no duplicates.`)};week();
+
+// Quazar simulation, following the app's own rules (attention queue, statuses, review comments).
+{
+const LOGO={"claude": "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z", "codex": "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z", "gemini": "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"},TINT={claude:'#d97757',codex:'#d6d9e0',gemini:'#4a8cf7'};
+// Steps: [tool, argument, result], a string for the spinner line, or {q, a} for a question.
+const SIM=[
+{repo:'storefront',name:'Checkout redesign',by:'claude',branch:'feat/checkout-redesign',from:2,every:3,ask:'Redesign the checkout summary to match the new cart spec',
+ steps:[['Read','src/checkout/CartSummary.tsx'],['Update','src/checkout/CartSummary.tsx','3 additions, 1 removal'],['Bash','npm test -- CartSummary','\u2713 14 passed'],'Polishing the totals row\u2026',['Update','src/checkout/CartSummary.tsx','Totals row aligned']],sum:'Checkout summary matches the spec',
+ file:'src/checkout/CartSummary.tsx',at:21,diff:[' <section className="summary">','-  <Total value={cart.subtotal} />','+  <Row label="Subtotal" value={cart.subtotal} />','+  <Row label="Discount" value={-cart.discount} />','+  <Total value={cart.total} />',' </section>']},
+{repo:'storefront',name:'Fix flaky e2e tests',by:'codex',branch:'fix/flaky-e2e',from:3,every:4,ask:'Find out why the checkout test fails sometimes',
+ steps:[['Bash','npx playwright test checkout --repeat-each=20','3 of 20 failed'],['Read','e2e/checkout.spec.ts'],['Update','e2e/checkout.spec.ts','1 addition, 1 removal'],['Bash','npx playwright test checkout --repeat-each=20','\u2713 20 passed']],sum:'Waits for the price before paying',
+ file:'e2e/checkout.spec.ts',at:34,diff:[" await page.goto('/checkout');","-await page.waitForTimeout(500);","+await expect(page.getByTestId('total')).toBeVisible();"," await page.click('text=Pay');"]},
+{repo:'billing-api',name:'Migrate invoices table',by:'claude',branch:'feat/split-invoices',from:4,every:3,ask:'Split invoices into invoices and invoice_lines',
+ steps:[['Read','db/schema.sql'],['Update','db/schema.sql','6 additions, 1 removal'],['Read','src/invoices/service.ts'],{q:'Run the migration against your local database?',a:[['Yes',[['Bash','npm run db:migrate','\u2713 applied'],'Backfilling invoice_lines\u2026',['Bash','npm test -- invoices','\u2713 31 passed']],'Migration applied, 31 tests pass'],["No, I'll run it myself",[],'Migration ready for you to run']]}],
+ file:'db/schema.sql',at:8,diff:[' CREATE TABLE invoices (','   id uuid PRIMARY KEY,','-  lines jsonb NOT NULL,','+  lines jsonb, -- drop once backfill is checked','   total numeric(12,2)',' );','+CREATE TABLE invoice_lines (','+  invoice_id uuid NOT NULL','+    REFERENCES invoices,','+  amount numeric(12,2) NOT NULL','+);']},
+{repo:'billing-api',name:'Add rate limiter',by:'codex',branch:'feat/rate-limit',from:2,every:3,ask:'Limit each API key to 100 requests a minute',
+ steps:[['Read','src/server.ts'],['Update','src/server.ts','5 additions'],['Bash','npm test -- limiter','\u2713 8 passed']],sum:'Added middleware, 8 tests pass',
+ file:'src/server.ts',at:12,diff:[' app.use(authenticate);','+const perKey = rateLimit({','+  windowMs: 60_000, limit: 100,','+  keyGenerator: (req) => req.apiKey,','+});',"+app.use('/api', perKey);"," app.use('/api', routes);"]},
+{repo:'docs-site',name:'Fix broken links',by:'gemini',branch:'docs/fix-links',from:3,every:4,ask:'Find and fix broken links in the docs',
+ steps:[['Bash','npm run check-links','212 links, 1 broken'],['Read','docs/quickstart.md'],['Update','docs/quickstart.md','1 addition, 1 removal'],{q:'Link updated. Check all the links again?',a:[['Yes',[['Bash','npm run check-links','\u2713 212 links work']],'All 212 links work'],['No, skip it',[],'Link updated, not rechecked']]}],
+ file:'docs/quickstart.md',at:5,diff:[' ## Install','-See [the setup page](/setup).','+See [the install guide](/install).',' ']}];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Repaints only when something changed, and keeps the keyboard focus.
+const paint=(el,h)=>{if(el._h==h)return;const k=el.contains(document.activeElement)&&document.activeElement.dataset.k;el._h=h;el.innerHTML=h;if(k)(el.querySelector(`[data-k="${k}"]`)||$('log')).focus({preventScroll:true})};
+let T,act,shut,clock,review,draft,notes,seen=false,tt;
+const VERB={Read:'Reading',Update:'Editing',Write:'Writing',Bash:'Running'};
+const base=p=>p.split('/').pop();
+const step=(t,x)=>{if(typeof x=='string'){t.spin=x;t.detail=x;return}
+ t.spin='';if(x.q){t.q=x;t.sel=0;t.st='waiting';t.at=clock;t.unseen=T&&T[act]!=t;return}
+ t.log.push(['t',`${x[0]}(${x[1]})`]);if(x[2])t.log.push(['r','\u23bf  '+x[2]]);t.detail=VERB[x[0]]+' '+(x[0]=='Bash'?x[1].split(' ').slice(0,3).join(' ').replace(/ --$/,''):base(x[1]))};
+const start=()=>{clock=0;T=null;act=0;shut=new Set;review=null;draft=null;notes=SIM.map(()=>[]);
+ const L=SIM.map(d=>{const t={...d,todo:[...d.steps],log:[['m',d.by+' \u00b7 '+d.repo],['u','> '+d.ask]],st:'working',spin:'',detail:'',at:0,q:null,unseen:false,paste:''};for(let i=0;i<d.from;i++)step(t,t.todo.shift());return t});
+ T=L;T.forEach((t,i)=>{if(i!=act&&t.st=='waiting')t.unseen=true});draw()};
+const queue=()=>[...T.filter(t=>t.st=='waiting').sort((a,b)=>a.at-b.at),...T.filter(t=>t.unseen&&t.st=='done').sort((a,b)=>b.at-a.at)];
+const open=t=>{act=T.indexOf(t);shut.delete(t.repo);t.unseen=false;draw()};
+const next=()=>{const q=queue(),n=q[(q.indexOf(T[act])+1)%q.length];n&&n!=T[act]?open(n):toast('No agent needs you right now')};
+const toast=m=>{clearTimeout(tt);$('toast').innerHTML=`<div class="toast">${esc(m)}</div>`;tt=setTimeout(()=>$('toast').innerHTML='',3200)};
+const count=(t,c)=>t.diff.filter(l=>l[0]==c).length;
+const pm=t=>`<span class="plus">+${count(t,'+')}</span><span class="minus">\u2212${count(t,'-')}</span>`;
+const rows=t=>{let o=t.at0,n=t.at0;return t.diff.map(l=>({k:l[0]=='+'?'add':l[0]=='-'?'del':'',o:l[0]=='+'?'':o++,n:l[0]=='-'?'':n++,x:l}))};
+const draw=()=>{const q=queue(),w=q.filter(t=>t.st=='waiting').length,d=q.length-w,t=T[act];
+ paint($('tl'),q.length?`<button class="apill${w?'':' dn'}" data-k="next" title="Go to the next agent that needs you">${[w&&w+' waiting',d&&d+' done'].filter(Boolean).join(' \u00b7 ')}</button>`:'');
+ paint($('sec'),[...new Set(T.map(t=>t.repo))].map(r=>{const L=T.filter(t=>t.repo==r),n=L.filter(t=>t.st=='waiting').length;
+  return`<button class="sh" data-k="sec:${r}" aria-expanded="${!shut.has(r)}"><u>\u203a</u>${r} <em>(${L.length})</em>${n?`<strong>${n}</strong>`:''}</button>`+(shut.has(r)?'':L.map(t=>{const i=T.indexOf(t),sub=t.st=='waiting'?'Needs your input':t.st=='done'?t.sum:t.detail||'Working\u2026';
+  return`<div class="tab${i==act?' active':''}${t.unseen?' unseen':''}"><button class="hit" data-k="tab:${i}" aria-label="${esc(t.name+', '+sub)}"${i==act?' aria-current="true"':''}></button><span class="dot ${t.st}"></span><div><div class="l1"><span>${esc(t.name)}</span><svg viewBox="0 0 24 24" fill="${TINT[t.by]}" aria-hidden="true"><path d="${LOGO[t.by]}"/></svg><time>now</time></div><div class="l2"><span>${esc(sub)}</span><button class="chg" data-k="chg:${i}" aria-label="Review changes in ${esc(t.name)}">${pm(t)}</button></div></div></div>`}).join(''))}).join(''));
+ paint($('top'),`<div><b>${esc(t.name)}</b><small>${t.repo}</small><br><span class="br">\u2387 ${t.branch}</span></div><button class="cb" data-k="chg:${act}">${pm(t)} &nbsp;Changes \u00b7 1</button>`);
+ const h=t.log.map(([c,x])=>`<div class="${c}">${esc(x)}</div>`).join('')+(t.q?`<div class="q">${esc(t.q.q)}</div>`+t.q.a.map((o,i)=>`<button class="op${i==t.sel?' on':''}" data-k="op:${i}">${i==t.sel?'\u276f':' '} ${i+1}. ${esc(o[0])}</button>`).join('')
+  :t.paste?`<div class="paste">&gt; ${esc(t.paste)}<br><button class="pb" data-k="enter" style="margin-top:10px">Press Enter \u23ce</button></div>`
+  :(t.spin?`<div class="sp">\u273b ${esc(t.spin)}</div>`:'')+'<div class="cur"></div>');
+ const L=$('log'),fresh=L._h!=h;paint(L,h);if(fresh)L.scrollTop=L.scrollHeight;
+ if(review==null)return paint($('dlg'),'');
+ const v=T[review],N=notes[review];
+ paint($('dlg'),`<div class="dlg" role="dialog" aria-label="Changes in ${v.repo}"><div><div class="dh">Changes in <b>${v.repo}</b></div><div class="db"><div class="df"><div><span>M</span><span>${base(v.file)}</span><span>${N.length?'\u{1F4AC}'+N.length+' ':''}${pm(v)}</span></div></div><div class="dv"><div class="hk">@@ -${v.at0},${v.diff.filter(l=>l[0]!='+').length} +${v.at0},${v.diff.filter(l=>l[0]!='-').length} @@ ${esc(v.file)}</div>${rows(v).map((r,i)=>{const c=N.find(c=>c.i==i);
+  return`<button class="dr ${r.k}" data-k="line:${i}"><span>${r.o}</span><span>${r.n}</span><span>${esc(r.x)}</span></button>`+(draft==i?`<div class="cm"><textarea id="note" rows="2" aria-label="Comment for the agent" placeholder="Comment for the agent\u2026">${c?esc(c.text):''}</textarea><div><button class="pb pl" data-k="cancel">Cancel</button><button class="pb" data-k="add">${c?'Update':'Add comment'}</button></div></div>`:c?`<div class="cm">${esc(c.text)}</div>`:'')}).join('')}</div></div>
+ <div class="dq"><span>${N.length?'':'Click a line to comment; send your comments to the agent as its next prompt.'}</span>${N.length?`<button class="pb" data-k="send">Send ${N.length} comment${N.length>1?'s':''} to agent</button>`:''}<button class="pb pl" data-k="close">Done</button></div></div></div>`)};
+const answer=i=>{const t=T[act],o=t.q&&t.q.a[i];if(!o)return;t.log.push(['q',t.q.q],['m','\u276f '+o[0]]);t.q=null;t.st='working';t.detail='';t.spin='Working\u2026';if(!t.todo.length)t.sum=o[2];t.todo=[...o[1],...t.todo];draw()};
+const enter=()=>{const t=T[act];if(!t.paste)return;t.log.push(['u','> '+t.paste]);t.paste='';t.st='working';t.detail='';t.spin='Reading your comments\u2026';t.todo=[...t.todo,['Read',t.file],['Update',t.file,'Review comments addressed']];t.sum='Addressed your review comments';draw()};
+const add=()=>{const x=$('note').value.trim(),i=draft;if(x){notes[review]=[...notes[review].filter(c=>c.i!=i),{i,text:x}].sort((a,b)=>a.i-b.i)}draft=null;draw();($('dlg').querySelector(x?'[data-k=send]':`[data-k="line:${i}"]`))?.focus({preventScroll:true})};
+const send=()=>{const t=T[review],R=rows(t);t.paste=(t.paste?t.paste+'\n\n':'')+'Review comments on your uncommitted changes:\n\n'+notes[review].map(c=>{const r=R[c.i];return`- ${t.file}:${r.n||r.o}${r.k=='del'?' (removed line)':''}\n  \`${r.x.slice(1).trim()}\`\n  ${c.text}`}).join('\n\n');
+ notes[review]=[];review=null;draft=null;open(t);toast(t.q?'Comments kept: answer the question first':'Comments pasted into the agent \u2014 press Enter to send');$('log').querySelector('button')?.focus({preventScroll:true})};
+const close=()=>{const i=review;review=null;draft=null;draw();$('sec').querySelector(`[data-k="chg:${i}"]`)?.focus({preventScroll:true})};
+$('app').onclick=e=>{const b=e.target.closest('[data-k]');if(!b){if(e.target.className=='dlg')close();return}const [k,v]=b.dataset.k.split(':');
+ ({next,enter,add,send,close,cancel:()=>{draft=null;draw()},tab:()=>open(T[v]),op:()=>answer(+v),
+ sec:()=>{shut.has(v)?shut.delete(v):shut.add(v);draw()},chg:()=>{review=+v;draft=null;draw();$('dlg').querySelector('[data-k=close]').focus({preventScroll:true})},
+ line:()=>{draft=+v;draw();$('note').focus({preventScroll:true})}})[k]()};
+$('app').onkeydown=e=>{const k=e.key,t=T[act];
+ if(e.metaKey&&k.toLowerCase()=='j'){e.preventDefault();return review==null&&next()}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.target.id=='note'){if(k=='Enter'&&!e.shiftKey){e.preventDefault();add()}else if(k=='Escape'){draft=null;draw();$('dlg').querySelector('[data-k=close]').focus()}return}
+ if(review!=null){if(k=='Escape')close();return}
+ if(!$('log').contains(e.target))return;
+ if(t.q&&(k=='1'||k=='2'))answer(+k-1);else if(t.q&&(k=='ArrowDown'||k=='ArrowUp')){t.sel=k=='ArrowDown'?1:0;draw();$('log').querySelector(`[data-k="op:${t.sel}"]`).focus({preventScroll:true})}
+ else if(k=='Enter'&&e.target==$('log')){if(t.q)answer(t.sel);else enter()}else return;e.preventDefault()};
+SIM.forEach(d=>d.at0=d.at);
+$('again').onclick=start;
+setInterval(()=>{if(!seen||document.hidden||review!=null)return;clock++;let ch=false;
+ T.forEach((t,i)=>{if(t.st!='working'||clock%t.every)return;ch=true;if(t.todo.length)step(t,t.todo.shift());else{t.st='done';t.spin='';t.at=clock;t.unseen=i!=act;t.log.push(['',t.sum+'.'])}});if(ch)draw()},700);
+new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.3}).observe($('app'));
+start();
+}
+const tab=t=>{all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));$('mini').hidden=t!='mini';$('real').hidden=t!='real';if(t!='real')$('real').querySelector('video').pause()};
+all('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+// Videos: one clear play button, then normal controls
+all('.vid').forEach(v=>{const m=v.querySelector('video');m.controls=false;
+ const b=document.createElement('button');b.className='play';b.innerHTML='<span>Play demo</span>';b.setAttribute('aria-label','Play: '+m.getAttribute('aria-label'));
+ b.onclick=()=>{b.remove();m.controls=true;m.play();m.focus()};v.append(b)});
+}
+</script>
+</body>
+</html>
