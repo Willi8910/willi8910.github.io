@@ -13,6 +13,10 @@
 <meta property="og:description" content="AI agents, live truck ETAs and shift scheduling. See how they work.">
 <meta property="og:image" content="https://willi8910.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))document.documentElement.classList.add('gl')}catch(e){}addEventListener('load',function(){if(!window.__gl3)document.documentElement.classList.remove('gl')})</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
@@ -42,8 +46,19 @@ nav a:hover{text-decoration:underline}
 .where,.cap{color:var(--dim);font-size:15px}
 .txt{display:grid;gap:14px;align-content:center;justify-items:start}
 
-.hero{padding-block:clamp(28px,4vw,56px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,5vw,72px);--bg:#0c1213;--ink:#eef1ef;--dim:#a7b4b2;--acc:#7cc8c0;background:var(--bg);color:var(--ink);color-scheme:dark}
+.hero .in{position:relative;z-index:1;pointer-events:none}
+.htxt{max-width:610px;pointer-events:auto}
+.hero h1{margin-bottom:28px}
+.htxt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.htxt>:nth-child(2){animation-delay:.12s}.htxt>:nth-child(3){animation-delay:.22s}.htxt>:nth-child(4){animation-delay:.32s}.htxt>:nth-child(5){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hint{display:none;margin-top:20px;font-size:15px;color:var(--dim)}
+.gl .hero{min-height:min(88vh,820px);display:flex;align-items:center}
+.gl .hero>.in{flex:1}
+.hero3d{display:none}
+.gl .hero3d{display:block;position:absolute;inset:0}
+.gl .hero3d:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 20%,#0c121300 56%);pointer-events:none}
+.hero.is3d .hint{display:block}
 .me{display:flex;gap:18px;align-items:center;margin-bottom:18px}
 .me span{flex:none;width:112px;border-radius:50%;overflow:hidden;background:#dbe5e2;isolation:isolate}
 .me img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
@@ -70,6 +85,16 @@ nav a:hover{text-decoration:underline}
 .ctl input:disabled{opacity:.45;cursor:default}
 .how{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px}.how h3{grid-column:1/-1;margin:0}.how p+h3{margin-top:18px}.how p{margin:0;font-size:17px}
 .cv{align-self:center;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.res{font-size:clamp(18px,1.6vw,21px);font-weight:700;color:var(--acc);margin:0 0 14px;max-width:46ch}.eta .res{color:var(--late)}
+.facts{display:grid;gap:8px;margin:0}.facts div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px}
+.facts dt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7;padding-top:3px}.facts dd{margin:0;font-size:16px;line-height:1.45}
+.try{margin:16px 0 0;font-weight:600;color:var(--dim)}.eta .try{color:#ffffffc0}
+.flow{grid-column:1/-1;list-style:none;padding:0;margin:4px 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.flow li{position:relative;border:1px solid #ffffff4d;border-radius:10px;padding:14px 16px;background:#ffffff0d;display:grid;gap:4px}
+.flow b{font-size:16px}.flow span{font-size:15px;opacity:.85}
+.flow li+li:before{content:"\2192";position:absolute;left:-24px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.8}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.flow li+li:before{content:"\2193";left:18px;top:-22px;transform:none}}
+#real{max-width:900px}
 .say{font-weight:700;min-height:3.1em;margin-top:12px}
 .note{font-size:14px;max-width:80ch}
 
@@ -175,6 +200,60 @@ nav a:hover{text-decoration:underline}
 .cap{margin-top:12px}
 [hidden]{display:none!important}
 
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1.25 Archivo,Arial,sans-serif;padding:4px 8px;border-radius:6px;text-align:center;transition:background-color .2s,color .2s}
+.lb em{display:block;font-style:normal;font-weight:700}
+.lb-maj{background:#0c1213d9;border:1px solid #7cc8c070;color:#eef1ef;font-size:14px}.lb-maj b{color:var(--acc)}
+.lb-maj.lb-on{background:#7cc8c0;color:#0c1213}.lb-maj.lb-on b{color:#0c1213}
+.lb-min{color:#a7b4b2;font-weight:500;font-size:12px;padding:0}
+@media (max-width:600px){.lb-min{display:none}.lb-maj{font-size:12px}.lb-stop,.lb-bid,.lb-agent{font-size:11px;padding:2px 5px}.lb-stop b{font-size:12px}.lb-bid em,.lb-agent em{font-size:10px}.lb-stop em{font-size:10px}.lb-stop span{display:block;font-weight:500}.lb-bid b,.lb-db b{display:block}}
+.lb-stop{background:#0c2f2de6;color:#fff}.lb-stop b{font-size:16px}.lb-stop.lb-late em{color:var(--late)}
+.lb-truck{color:var(--late);font-weight:700;padding:0}
+.lb-bid{color:var(--ink);background:var(--bg);border:1px solid var(--line);font-size:14px}.lb-bid em{color:var(--acc);font-size:13px}.lb-bid.lb-on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.lb-day,.lb-hr{color:var(--dim);padding:0;font-size:12px}.lb-day{font-size:13px}
+.lb-db{color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+.lb-agent{color:#f0f1ef;background:#16181dd9;border:1px solid #2c313b;font-weight:600}.lb-agent em{font-size:12px}
+.lb-waiting em{color:#e5c07b}.lb-done em{color:#98c379}.lb-working em{color:#61afef}.lb-agent.lb-act{border-color:#61afef}
+.eta3d,.bids3d,.shift3d,.qz3d{display:none;position:relative}
+.gl .eta3d{display:block;height:clamp(260px,27vw,360px);margin-bottom:6px}
+.gl .bids3d{display:block;height:clamp(270px,28vw,380px);margin-bottom:22px}
+.gl .shift3d{display:block;height:clamp(270px,27vw,340px);margin-bottom:12px}
+.gl .qz3d{display:block;height:clamp(240px,24vw,320px);margin:-8px 0 18px}
+.sr,.eta.is3d .road{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bids.is3d .track{display:none}
+.bid{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .2s,transform .25s}
+.is3d .day{height:54px}.is3d .day span{display:none}.is3d .day b{position:static}
+.is3d .day[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.wk{padding-bottom:clamp(20px,2.5vw,32px);scroll-margin-top:8px}
+.wkh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 64px;align-items:end;margin-bottom:24px}.wkh p{color:var(--dim)}
+.wtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wtabs button{text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;cursor:pointer;display:grid;gap:2px;position:relative;transition:border-color .2s,background-color .2s,transform .2s}
+.wtabs button:hover{border-color:var(--acc);transform:translateY(-2px)}
+.lg{width:20px;height:20px;border-radius:5px;background:#fff;padding:2px;margin-right:6px;vertical-align:-4px;box-sizing:border-box}
+.picon{display:block;width:64px;height:64px;border-radius:16px;margin-bottom:16px;box-shadow:0 6px 20px #0004}.qzi{background:#16181d;padding:9px;border:1px solid #2c313b}
+.wtabs b{font-size:19px;font-stretch:112%}.wtabs small{color:var(--acc);font-weight:600;font-size:14px}.wtabs span{color:var(--dim);font-size:15px;line-height:1.45;margin-top:6px}
+.wtabs [aria-selected=true]{background:var(--bg);border-color:var(--acc);box-shadow:inset 0 -4px 0 var(--acc)}
+.wtabs [aria-selected=true] span{color:var(--ink)}
+.wtabs button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.more{padding-top:0}.more .strip:first-child{margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.wkh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wtabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 8px;scroll-padding:0 max(5vw,16px);scrollbar-width:none}.wtabs button{flex:0 0 78%;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.wtabs button{transition:none}.wtabs button:hover{transform:none}}
+.rail{position:fixed;right:22px;top:50%;z-index:30;display:none;flex-direction:column;gap:4px;padding:10px 6px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(8px);transform:translate(12px,-50%);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s}
+.rail.show{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.rail:before,.rail:after{content:"";position:absolute;left:50%;top:28px;width:2px;margin-left:-1px;background:var(--line);height:calc(100% - 56px)}
+.rail:after{background:var(--acc);height:calc((100% - 56px)*var(--p,0))}
+.rail a{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;color:var(--ink);text-decoration:none}
+.rail i{width:11px;height:11px;transform:rotate(45deg);border:2px solid var(--dim);background:var(--bg);transition:transform .3s,background-color .3s,border-color .3s,box-shadow .3s}
+.rail a:hover i,.rail a:focus-visible i{border-color:var(--acc)}
+.rail a[aria-current] i{background:var(--acc);border-color:var(--acc);transform:rotate(45deg) scale(1.3);box-shadow:0 0 12px var(--acc)}
+.rail span{position:absolute;right:44px;white-space:nowrap;padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .25s,transform .25s}
+.rail a:hover span,.rail a:focus-visible span,.rail.flash a[aria-current] span{opacity:1;transform:none}
+@media (min-width:1380px){.rail{display:flex}}
+@media (prefers-reduced-motion:reduce){.rail,.rail i,.rail span{transition:none}}
+.cnt{color:var(--acc);font-weight:700}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.seen{opacity:1;transform:none}
 .job{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.5fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}
 .job span{color:var(--dim)}
 #path h2{margin-bottom:28px}
@@ -186,34 +265,56 @@ nav a:hover{text-decoration:underline}
 .mail{font-size:clamp(20px,4.4vw,52px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;overflow-wrap:anywhere}
 .end nav{border:0;padding:0}
 @media(max-width:1240px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.hero .in,.eta .in,.bids .top,.case,.strip,.qz .in,.qz .intro,.job,.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.gl .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-bottom:0}.gl .hero3d{position:relative;order:2;height:380px;margin-top:8px}.gl .hero3d:after{background:linear-gradient(180deg,var(--bg),#0c121300 22%)}.how{grid-template-columns:minmax(0,1fr)}.hero .in,.eta .in,.bids .top,.case,.strip,.qz .in,.qz .intro,.job,.sk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr);gap:10px}.bid{padding:16px}.ctl,.bar{grid-template-columns:minmax(0,1fr)}.ctl .btn,.bar .btn{justify-self:start}.app{grid-template-columns:minmax(0,1fr);height:auto}.sb{border-right:0;border-bottom:1px solid var(--border)}.mn{height:400px}.dlg{padding:8px}.db{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.df{border:0}.cm{margin-left:10px}nav b{width:100%}nav{gap:0 16px;font-size:16px}.day{height:250px}.week{gap:5px}.day span{left:2px;right:2px}.tabs{flex-wrap:nowrap}.tabs button{padding:0 10px;font-size:15px;flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><b>William Lie</b><a href="#eta">Work</a><a href="#quazar">Open source</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><b>William Lie</b><a href="#selected">Work</a><a href="#quazar">Open source</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
+<nav class="rail" id="rail" aria-label="Jump to a project"><a href="#selected"><i></i><span>Selected work</span></a><a href="#more"><i></i><span>More results</span></a><a href="#quazar"><i></i><span>Quazar</span></a><a href="#path"><i></i><span>Experience</span></a></nav>
 <main>
-<section class="band hero"><div class="in">
+<section class="band hero" id="intro"><div class="hero3d" id="hero3d"></div><div class="in"><div class="htxt">
   <h1>Senior backend engineer for <span style="white-space:nowrap">AI-powered</span> products</h1>
-  <div><div class="me"><span><img src="william.jpg" width="300" height="300" alt="Portrait of William Lie"></span><p><b>William Lie</b><br>Surabaya, Indonesia (UTC+7)<br>Remote with US and Singapore companies since 2022<br><b>Open to remote roles and selected freelance projects</b></p></div>
+  <div class="me"><span><img src="william.jpg" width="300" height="300" alt="Portrait of William Lie"></span><p><b>William Lie</b><br>Surabaya, Indonesia (UTC+7)<br>Remote with US and Singapore companies since 2022<br><b>Open to remote roles and selected freelance projects</b></p></div>
     <p>I'm a backend engineer with 7+ years' experience, working in Python, Go and Ruby on Rails. At <a href="https://www.getboon.ai">Boon.AI</a> I build AI agent skills for construction teams and live ETAs for trucking. Before that, I built backend systems at <a href="https://hubble.build">Hubble.Build</a> and <a href="https://chartrequest.com">Chart Request</a>.</p>
-    <div class="act"><a class="btn on" href="#eta">Try the work</a><a class="btn" href="mailto:williamlie8910@gmail.com">Email me</a><a class="cv" href="mailto:williamlie8910@gmail.com?subject=CV%20request">Ask for my CV</a></div>
+    <div class="act"><a class="btn on" href="#selected">Try the work</a><a class="btn" href="mailto:williamlie8910@gmail.com">Email me</a><a class="cv" href="mailto:williamlie8910@gmail.com?subject=CV%20request">Ask for my CV</a></div>
+  <p class="hint">This is a map of systems I built. Click a glowing node to jump to that work.</p>
+</div></div></section>
+
+<section class="band wk" id="selected" aria-labelledby="wk"><div class="in">
+  <div class="wkh"><h2 id="wk">Selected work</h2><p>Three systems I built, each with a small demo you can play with. Pick one.</p></div>
+  <div class="wtabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="t-eta" aria-controls="eta" aria-selected="true"><b>Truck ETA engine</b><small><img class="lg" src="logos/boon.svg" alt="" width="20" height="20">Boon.AI</small><span>Flags the stop that will be late while the next one still looks fine. Live at 3 carriers, about 1,000 active loads.</span></button>
+    <button role="tab" id="t-work" aria-controls="work" aria-selected="false" tabindex="-1"><b>Bid leveling</b><small><img class="lg" src="logos/boon.svg" alt="" width="20" height="20">Boon.AI</small><span>Compares contractor quotes like for like, and lets an AI agent run it. Used by 21 customer organizations in 90 days.</span></button>
+    <button role="tab" id="t-shifts" aria-controls="shifts" aria-selected="false" tabindex="-1"><b>Shift engine</b><small><img class="lg" src="logos/hubble.png" alt="" width="20" height="20">Hubble.Build</small><span>Turns overlapping work schedules into a year of shifts. Safe to run again: it never creates duplicates.</span></button>
   </div>
 </div></section>
-
-<section class="band eta" id="eta" aria-labelledby="rt"><div class="in">
+<section class="band eta" id="eta" role="tabpanel" aria-labelledby="t-eta"><div class="in">
   <div><h2 id="rt">Spotting a late truck before it's late</h2>
-    <p>The next stop can look fine while a later one is already slipping. I'm the main developer of the core engine at Boon.AI that checks every remaining stop against live GPS. It's live with several trucking carriers.</p></div>
-  <div><div class="road"><div class="lead"><svg viewBox="-2 -2 64 40" aria-hidden="true"><path d="M0 2h38v26H0zM41 9h10l8 9v10H41z"/><g fill="#fff" stroke="var(--field)" stroke-width="3"><circle cx="11" cy="29" r="6"/><circle cx="48" cy="29" r="6"/></g></svg></div><div id="stops" style="display:contents">
+    <p class="res">Live at 3 trucking carriers, about 1,000 active loads.</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>The next stop can look fine while a later one is already slipping.</dd></div>
+      <div><dt>My role</dt><dd>Main developer of the core engine at Boon.AI.</dd></div>
+      <div><dt>How</dt><dd>Matches each carrier's orders to live truck GPS, then checks every remaining stop.</dd></div>
+      <div><dt>Stack</dt><dd>Ruby on Rails, Samsara GPS, carrier dispatch systems</dd></div>
+    </dl></div>
+  <div><div class="eta3d" id="eta3d"></div><div class="road"><div class="lead"><svg viewBox="-2 -2 64 40" aria-hidden="true"><path d="M0 2h38v26H0zM41 9h10l8 9v10H41z"/><g fill="#fff" stroke="var(--field)" stroke-width="3"><circle cx="11" cy="29" r="6"/><circle cx="48" cy="29" r="6"/></g></svg></div><div id="stops" style="display:contents">
     <div class="stop"><i></i>Stop 1<div class="num">10:20</div><p>Due 10:30</p><p>On time</p></div>
     <div class="stop"><i></i>Stop 2<div class="num">12:55</div><p>Due 13:00</p><p>On time</p></div>
     <div class="stop l"><i></i>Stop 3<div class="num">15:50</div><p>Due 15:45</p><p>5 min late</p></div></div></div>
     <div class="ctl"><div><label for="delay">Delay the truck: <output id="dv" for="delay">15 min</output></label><input type="range" id="delay" min="0" max="45" step="5" value="15"></div><button class="btn" id="gps">Lose GPS signal</button></div>
     <p class="say" id="esay" aria-live="polite">Stop 3 is already late, while the next stop still looks fine.</p>
     <p class="note">Simplified example with made-up times.</p></div>
-  <div class="how"><h3>The hard part was matching the data</h3>
-    <p>Orders live in the carrier's dispatch system and truck positions in a separate GPS system. Nothing reliably links the two, and one order can span several trips.</p>
+  <div class="how"><h3>How it works</h3>
+    <ol class="flow" aria-label="How the ETA engine works, step by step">
+      <li><b>Carrier dispatch systems</b><span>Each carrier's orders and stops, in its own format</span></li>
+      <li><b>Default queries per system</b><span>Return one common format; a carrier can have its own version</span></li>
+      <li><b>Shared matching worker</b><span>Links orders to truck trips from Samsara GPS</span></li>
+      <li><b>ETA for every remaining stop</b><span>Recalculated on a schedule; falls back to the last known position</span></li>
+    </ol>
+    <h3>The hard part was matching the data</h3>
+    <p>Orders live in the carrier's dispatch system (the software they plan deliveries in) and truck positions in a separate GPS system. Nothing reliably links the two, and one order can span several trips.</p>
     <p>So each dispatch system got default queries that return data in one common format, and a carrier can have its own version. One shared worker then matches trips and calculates ETAs.</p>
     <p>It isn't fully generic. A few rules remain per dispatch system, and a teammate built a separate version for one.</p>
     <h3>When the data is wrong</h3>
@@ -221,47 +322,62 @@ nav a:hover{text-decoration:underline}
     <p>If GPS goes quiet, the ETA uses the last logged position and shows when it was logged.</p>
     <p>We find wrong matches by checking with carriers and with a QA page a teammate built. I worked on the stop-matching fixes.</p></div></div></section>
 
-<section class="band bids" id="work"><div class="in">
-  <div class="top"><div class="txt"><h2>Which bid is cheapest?</h2><p class="where">Bid comparison and AI agent skill, Boon.AI. Ruby on Rails, Python, OpenClaw</p></div>
-  <p>Four companies quote for the same job, but they don't all include the same work. On top of Boon's bid reader, I built the comparison that levels them and the skill that lets an AI agent run it. Pick the one you'd choose.</p></div>
+<section class="band bids" id="work" role="tabpanel" aria-labelledby="t-work" hidden><div class="in">
+  <div class="top"><div class="txt"><h2>Which bid is cheapest?</h2><p class="res">Used by 21 customer organizations in its first 90 days.</p></div>
+  <div><dl class="facts">
+      <div><dt>Problem</dt><dd>Four companies quote for the same job, but they don't all include the same work, so the lowest price can mislead.</dd></div>
+      <div><dt>My role</dt><dd>On top of Boon's bid reader, I built the comparison that fills in missing work so quotes compare like for like, and the skill that lets an AI agent run it.</dd></div>
+      <div><dt>Stack</dt><dd>Ruby on Rails, Python, OpenClaw (Boon's AI agent platform, behind its 58 paying customers)</dd></div>
+    </dl><p class="try">Pick the one you'd choose, then level the bids.</p></div></div>
+  <div class="bids3d" id="bids3d"></div>
   <div class="cards" id="cards"></div>
   <div class="bar"><button class="btn on" id="lvl">Level the bids</button><p id="bsay" aria-live="polite">Quotes as received. A is the lowest.</p></div>
   <p class="cap">Scripted example with made-up numbers, no AI running here. In the real one, AI reads the documents and plain code does the maths. A missing item gets the median of the other bids, and only counts once a person accepts it.</p>
 </div></section>
 
-<section class="band"><div class="in">
-  <div class="case"><div class="txt"><h3>A year of shifts from one rule</h3><p class="where">Hubble.Build. Ruby on Rails, PostgreSQL, Sidekiq</p>
-    <p>“Every weekday, 8 to 5” is simple until a second schedule overlaps it. I designed the engine that settles the conflicts. Running it twice creates no duplicates. Tap a day to add or remove a newer schedule, then run the job twice.</p>
+<section class="band" id="shifts" role="tabpanel" aria-labelledby="t-shifts" hidden><div class="in">
+  <div class="case"><div class="txt"><h3>A year of shifts from one rule</h3><p class="res">A monthly job that is safe to rerun: it resumes where it stopped and never creates duplicates.</p>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>“Every weekday, 8 to 5” is simple until a second schedule overlaps it.</dd></div>
+      <div><dt>My role</dt><dd>Designed the engine at Hubble.Build that settles the conflicts.</dd></div>
+      <div><dt>How</dt><dd>Recurring rules (iCal RRULE), then a year of shifts inserted in 1,000-row batches.</dd></div>
+      <div><dt>Stack</dt><dd>Ruby on Rails, PostgreSQL, Sidekiq</dd></div>
+    </dl>
+    <p class="try">Tap a day to add or remove a newer schedule, then run the job twice.</p>
     <button class="btn" id="rerun">Run the job</button><p id="ssay" aria-live="polite"><b>Newer schedule on Wed and Thu. The newer one wins.</b></p></div>
-  <div><div class="week" id="week"></div><p class="cap">Simplified example.</p></div></div>
+  <div><div class="shift3d" id="shift3d"></div><div class="week" id="week"></div><p class="cap">Simplified example.</p></div></div>
+</div></section>
+
+<section class="band more" id="more" aria-label="More results"><div class="in">
   <div class="strip"><div class="txt"><h3>Making slow systems faster</h3><p class="where">Hubble.Build and Chart Request</p></div>
-    <p>At Hubble.Build, I got a slow bulk-update API to respond in under 0.2 seconds by profiling it and skipping unchanged data. At Chart Request, I made the system up to 21% faster, helping resolve recurring peak-hour outages.</p></div>
-  <div class="strip"><div class="txt"><h3>Showing customers what drives their AI bill</h3><p class="where">Boon.AI. AI gateway, PostgreSQL</p></div>
-    <p>I built tracking that ties AI usage to the skill and the user behind it. The counting runs separately from the AI call. <b>Customers can now see what drives much of their AI cost.</b></p></div>
+    <p>At Hubble.Build, I cut a bulk-update API from 11.8 seconds to 185 ms (161 database queries down to 38) by profiling it and skipping costly re-encryption of unchanged data. At Chart Request, I made the system up to <span class="cnt" data-n="21">21</span>% faster, helping resolve recurring peak-hour outages.</p></div>
+  <div class="strip" id="usage"><div class="txt"><h3>Showing customers what drives their AI bill</h3><p class="where">Boon.AI. AI gateway, PostgreSQL</p></div>
+    <p>I built tracking in the AI gateway that ties each AI call to the skill and the user behind it, across 100K+ calls a week. The counting runs off the request path, so it never slows the AI call. <b>Traceable usage went from 0% to about 50%, so customers can see what drives their AI cost.</b></p></div>
 </div></section>
 
 <section class="band qz" id="quazar"><div class="in wide">
-  <div class="intro"><div class="txt"><h2>Quazar, a terminal for running many coding agents</h2><a class="btn" href="https://github.com/Willi8910/quazar">View Quazar on GitHub</a></div>
+  <div class="intro"><div class="txt"><img class="picon qzi" src="logos/quazar.png" alt="" width="64" height="64"><h2>Quazar, a terminal for running many coding agents</h2><a class="btn" href="https://github.com/Willi8910/quazar">View Quazar on GitHub</a></div>
     <div class="txt"><p>Run several AI coding agents at once and it's easy to miss the one waiting for you. Quazar shows who needs an answer and takes you there.</p>
     <p>Open source, 5 MB, for macOS and Windows. Built with Tauri, TypeScript and React.</p></div></div>
-  <div class="tabs" id="tabs"><button aria-pressed="true" data-t="mini">Try it here</button><button aria-pressed="false" data-t="real">Watch the real app</button></div>
-  <div id="mini"><div class="app" id="app" role="group" aria-label="Quazar simulation">
+  <div class="qz3d" id="qz3d"></div>
+  <div class="tabs" id="tabs"><button aria-pressed="true" data-t="real">Watch the real app</button><button aria-pressed="false" data-t="mini">Try the simulation</button></div>
+  <div id="mini" hidden><div class="app" id="app" role="group" aria-label="Quazar simulation">
     <div class="sb"><div class="hd"><i></i><i></i><i></i>Quazar</div><div class="tl" id="tl" aria-live="polite"></div><div class="sec" id="sec"></div></div>
     <div class="mn"><div class="top" id="top"></div><div class="log" id="log" tabindex="0" aria-label="Terminal"></div></div>
     <div id="dlg"></div><div id="toast" role="status"></div></div>
     <div class="foot"><p class="cap">Scripted simulation of the real interface, no AI running. Answer an agent, or click its green and red numbers to review the code.</p><button id="again">Restart the simulation</button></div></div>
-  <div id="real" hidden><div class="vid"><video controls playsinline preload="metadata" poster="quazar.jpg" width="1280" height="720" src="quazar.mp4" aria-label="Quazar demo"></video></div><p class="cap">26-second demo with sample projects. Has sound.</p></div>
+  <div id="real"><div class="vid"><video controls playsinline preload="metadata" poster="quazar.jpg" width="1280" height="720" src="quazar.mp4" aria-label="Quazar demo"></video></div><p class="cap">26-second demo with sample projects. Has sound.</p></div>
 </div>
 <div class="in two">
-  <div class="txt"><h3>Succulent Identifier, a plant app with its own image model</h3>
+  <div class="txt"><img class="picon" src="logos/succulent.svg" alt="" width="64" height="64"><h3>Succulent Identifier, a plant app with its own image model</h3>
     <p>Drop in a photo and it names the plant, writes a care guide and answers questions. A Go API ties together a Python image model I fine-tuned, an OpenAI chat assistant and PostgreSQL.</p>
     <a class="btn" href="https://github.com/Willi8910/succulent_identifier">View Succulent Identifier on GitHub</a></div>
   <div><div class="vid"><video controls playsinline preload="metadata" poster="succulent.jpg" width="1280" height="640" src="succulent.mp4" aria-label="Succulent Identifier demo"></video></div><p class="cap">20-second screen recording. No sound.</p></div>
 </div></section>
 
 <section class="band" id="path"><div class="in"><h2>Experience and education</h2>
-  <div class="job"><span>2025 to now</span><div><b>Software Engineer</b><br>Boon.AI, San Mateo (remote)</div><p>Main developer of the core truck ETA engine. Also integrations for an agent platform with dozens of paying business customers, LLM usage tracking, and one-click schedule linking for construction drawings. I write design proposals, run sprint planning and work directly with clients.</p></div>
-  <div class="job"><span>2023 to 2025</span><div><b>Senior Backend Engineer</b><br>Hubble.Build, Singapore (remote)</div><p>Shift scheduling, attendance analytics on AWS, and a Go onboarding service used by thousands of companies. I also hosted standups and managed sprint tasks for junior engineers.</p></div>
+  <div class="job"><span>2025 to now</span><div><b>Software Engineer</b><br><img class="lg" src="logos/boon.svg" alt="" width="20" height="20">Boon.AI, San Mateo (remote)</div><p>Main developer of the core truck ETA engine. Also integrations for an AI agent platform with 58 paying customers, LLM usage tracking, and one-click schedule linking for construction drawings. I write design proposals, run sprint planning and work directly with clients.</p></div>
+  <div class="job"><span>2023 to 2025</span><div><b>Senior Backend Engineer</b><br><img class="lg" src="logos/hubble.png" alt="" width="20" height="20">Hubble.Build, Singapore (remote)</div><p>Shift scheduling, attendance analytics on AWS, and a Go onboarding service used by 2,800+ companies. I also hosted standups and managed sprint tasks for junior engineers.</p></div>
   <div class="job"><span>2022 to 2023</span><div><b>Senior Software Engineer</b><br>Chart Request, Atlanta (remote)</div><p>Healthcare records platform. Performance work and feature development.</p></div>
   <div class="job s"><span>2020 to 2022</span><b>Software Engineer, freelance</b><p>Automatic billing matched to bank transactions, and a multi-tenant service.</p></div>
   <div class="job s"><span>2019 to 2020</span><b>Web Developer, Danaprospera</b><p>Role-based access, payments and email integrations.</p></div>
@@ -279,6 +395,8 @@ nav a:hover{text-decoration:underline}
 <script>
 {
 const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorAll(q)];
+// The 3D layer (js/scenes.js) mirrors each demo through these events.
+const D=window.__demo||(window.__demo={}),emit=(k,v)=>{D[k]=v;dispatchEvent(new CustomEvent('demo:'+k,{detail:v}))};
 
 // Truck
 const stops=[[605,630],[760,780],[935,945]],hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -294,7 +412,8 @@ const truck=()=>{const d=+$('delay').value,late=stops.map(([e,u])=>e+d-u);
   :late[0]>0?'Every stop is late now. The warning came at stop 3, much earlier.'
   :late[1]>0?'Stops 2 and 3 are late, while the next stop still looks fine.'
   :late[2]>0?'Stop 3 is already late, while the next stop still looks fine.'
-  :'Every stop is on time. Try adding a delay.'};
+  :'Every stop is on time. Try adding a delay.';
+ emit('eta',{d,lost,late,times:stops.map(([e])=>hm(e+d))})};
 $('delay').oninput=truck;$('gps').onclick=()=>{lost=!lost;truck()};truck();
 
 // Bids
@@ -315,7 +434,8 @@ const level=()=>{$('cards').classList.toggle('ok',step==2);
  $('lvl').textContent=['Level the bids','Accept the suggested costs','Start again'][step];
  $('bsay').textContent=step==0?(pick?`You picked ${pick}. ${pick=='A'?'It has the lowest price. ':''}But does every quote cover the same work?`:'Quotes as received. A is the lowest.')
   :step==1?'A and C left work out. Each suggested cost is the median of the other quotes. Nothing counts until you accept it.'
-  :(pick=='B'?'Good pick. ':'')+'For the same work, B is the cheapest and A costs the most.'};
+  :(pick=='B'?'Good pick. ':'')+'For the same work, B is the cheapest and A costs the most.';
+ emit('bids',{step,pick,bids:bids.map(b=>({id:b[0],base:b[1],gap:add(b)}))})};
 all('.bid').forEach(el=>el.onclick=()=>{pick=el.dataset.b;level()});
 $('lvl').onclick=()=>{step=(step+1)%3;if(!step)pick=null;level()};level();
 
@@ -323,11 +443,11 @@ $('lvl').onclick=()=>{step=(step+1)%3;if(!step)pick=null;level()};level();
 const days=['Mon','Tue','Wed','Thu','Fri'],on=new Set([2,3]);
 $('week').innerHTML=days.map(d=>`<button class="day" aria-label="${d}: newer schedule"><b>${d}</b><span class="o">8 to 5</span><span class="n">12 to 9</span></button>`).join('');
 const say=t=>$('ssay').innerHTML='<b>'+t+'</b>';
-const week=()=>all('.day').forEach((el,i)=>el.setAttribute('aria-pressed',on.has(i)));
+let runs=0;const saved=new Map; // one shift per day, so a rerun can't create duplicates
+const week=(run)=>{all('.day').forEach((el,i)=>el.setAttribute('aria-pressed',on.has(i)));emit('shifts',{on:[...on],saved:saved.size,run,n:runs})};
 all('.day').forEach((el,i)=>el.onclick=()=>{on.has(i)?on.delete(i):on.add(i);week();
  const n=days.filter((_,k)=>on.has(k));say(n.length?`Newer schedule on ${n.join(', ')}. The newer one wins.`:'Only the original schedule. No conflicts.')});
-const saved=new Map; // one shift per day, so a rerun can't create duplicates
-$('rerun').onclick=()=>{let made=0,moved=0;days.forEach((d,i)=>{const h=on.has(i)?'12 to 9':'8 to 5';if(!saved.has(d))made++;else if(saved.get(d)!=h)moved++;saved.set(d,h)});
+$('rerun').onclick=()=>{let made=0,moved=0;const run=days.map((d,i)=>{const h=on.has(i)?'12 to 9':'8 to 5',r=!saved.has(d)?'made':saved.get(d)!=h?'moved':'same';if(r=='made')made++;if(r=='moved')moved++;saved.set(d,h);return r});runs++;week(run);
  const same=days.length-made-moved;say(made?`${made} shifts created. Now run it again.`:moved?`${moved} updated, ${same} unchanged, still ${saved.size} shifts.`:`Nothing to do. Still ${saved.size} shifts, no duplicates.`)};week();
 
 // Quazar simulation, following the app's own rules (attention queue, statuses, review comments).
@@ -379,6 +499,7 @@ const draw=()=>{const q=queue(),w=q.filter(t=>t.st=='waiting').length,d=q.length
   :t.paste?`<div class="paste">&gt; ${esc(t.paste)}<br><button class="pb" data-k="enter" style="margin-top:10px">Press Enter \u23ce</button></div>`
   :(t.spin?`<div class="sp">\u273b ${esc(t.spin)}</div>`:'')+'<div class="cur"></div>');
  const L=$('log'),fresh=L._h!=h;paint(L,h);if(fresh)L.scrollTop=L.scrollHeight;
+ emit('qz',{st:T.map(t=>t.st),names:T.map(t=>t.name),act});
  if(review==null)return paint($('dlg'),'');
  const v=T[review],N=notes[review];
  paint($('dlg'),`<div class="dlg" role="dialog" aria-label="Changes in ${v.repo}"><div><div class="dh">Changes in <b>${v.repo}</b></div><div class="db"><div class="df"><div><span>M</span><span>${base(v.file)}</span><span>${N.length?'\u{1F4AC}'+N.length+' ':''}${pm(v)}</span></div></div><div class="dv"><div class="hk">@@ -${v.at0},${v.diff.filter(l=>l[0]!='+').length} +${v.at0},${v.diff.filter(l=>l[0]!='-').length} @@ ${esc(v.file)}</div>${rows(v).map((r,i)=>{const c=N.find(c=>c.i==i);
@@ -403,6 +524,7 @@ $('app').onkeydown=e=>{const k=e.key,t=T[act];
  if(t.q&&(k=='1'||k=='2'))answer(+k-1);else if(t.q&&(k=='ArrowDown'||k=='ArrowUp')){t.sel=k=='ArrowDown'?1:0;draw();$('log').querySelector(`[data-k="op:${t.sel}"]`).focus({preventScroll:true})}
  else if(k=='Enter'&&e.target==$('log')){if(t.q)answer(t.sel);else enter()}else return;e.preventDefault()};
 SIM.forEach(d=>d.at0=d.at);
+window.__qzOpen=i=>{tab('mini');open(T[i])};
 $('again').onclick=start;
 setInterval(()=>{if(!seen||document.hidden||review!=null)return;clock++;let ch=false;
  T.forEach((t,i)=>{if(t.st!='working'||clock%t.every)return;ch=true;if(t.todo.length)step(t,t.todo.shift());else{t.st='done';t.spin='';t.at=clock;t.unseen=i!=act;t.log.push(['',t.sum+'.'])}});if(ch)draw()},700);
@@ -412,11 +534,55 @@ start();
 const tab=t=>{all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));$('mini').hidden=t!='mini';$('real').hidden=t!='real';if(t!='real')$('real').querySelector('video').pause()};
 all('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 
+// Cards lean toward the pointer; sections rise in as they scroll into view.
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+all('.bid').forEach(el=>{el.onpointermove=e=>{if(calm.matches||e.pointerType!='mouse')return;const b=el.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*10+'deg');el.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*10+'deg')};el.onpointerleave=()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry')}});
+if(!calm.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.1});
+ all('main .band:not(.hero) > .in > *, #path .job, footer .in > *').forEach(el=>{el.classList.add('rv');io.observe(el)})}
+
+// Each demo plays its story once when it scrolls into view. Any touch or key from the visitor stops it.
+// While it plays, its status lines stay quiet for screen readers: nothing is announced that the visitor didn't ask for.
+const autoplay=(sec,plan)=>{if(calm.matches||!('IntersectionObserver' in window))return;let ts=[],off=false;
+ const live=all('[aria-live]',sec),quiet=q=>live.forEach(el=>el.setAttribute('aria-live',q?'off':'polite'));
+ const stop=()=>{off=true;ts.forEach(clearTimeout);quiet(false)};plan=[...plan,[400,()=>quiet(false)]];
+ ['pointerdown','keydown','input'].forEach(ev=>sec.addEventListener(ev,e=>{if(e.isTrusted)stop()},true));
+ const io=new IntersectionObserver(es=>{if(off||!es.at(-1).isIntersecting)return;io.disconnect();quiet(true);let t=0;plan.forEach(([ms,fn])=>{t+=ms;ts.push(setTimeout(()=>off||fn(),t))})},{rootMargin:'0px 0px -40% 0px'});
+ io.observe(sec)};
+const slide=v=>()=>{$('delay').value=v;truck()};
+autoplay($('eta'),[[500,slide(0)],[700,slide(5)],[380,slide(10)],[380,slide(15)],[1900,()=>{lost=true;truck()}],[2800,()=>{lost=false;truck()}]]);
+autoplay($('work'),[[900,()=>{step=1;level()}],[2600,()=>{step=2;level()}]]);
+autoplay($('shifts'),[[900,()=>$('rerun').click()],[2600,()=>$('rerun').click()]]);
+
+// Numbers count up the first time they appear.
+const cnt=all('[data-n]');
+if(!calm.matches&&'IntersectionObserver' in window&&cnt.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const el=e.target,n=+el.dataset.n,t0=performance.now(),f=t=>{const k=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:1});
+ cnt.forEach(el=>{el.textContent='0';io.observe(el)})}
+
+// Work tabs: one project at a time. #eta, #work and #shifts links open their tab.
+{const tabs=all('.wtabs [role=tab]'),P=tabs.map(t=>$(t.getAttribute('aria-controls')));
+ const show=(i,focus)=>{tabs.forEach((t,k)=>{const on=k==i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;P[k].hidden=!on});if(focus)tabs[i].focus();if(innerWidth<=640)tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})};
+ tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n==null)return;e.preventDefault();show((n+tabs.length)%tabs.length,true)}});
+ const hash=()=>{const i=P.findIndex(p=>'#'+p.id==location.hash);if(i<0)return;show(i);$('selected').scrollIntoView()};
+ addEventListener('hashchange',hash);hash()}
+
+// Side rail: lights the project you're reading and fills as you go down the page.
+{const rail=$('rail'),L=[...rail.querySelectorAll('a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));let cur=-1,ft,q=0;
+ const y=el=>el.getBoundingClientRect().top+scrollY;
+ const tick=()=>{q=0;const vh=innerHeight,mid=scrollY+vh*.55,a=y(S[0]),z=y(S.at(-1))+S.at(-1).offsetHeight;let i=-1;
+  S.forEach((s,k)=>{if(y(s)<=mid)i=k});
+  rail.style.setProperty('--p',Math.min(Math.max((mid-a)/(z-a),0),1));
+  rail.classList.toggle('show',scrollY>vh*.5&&mid<z+vh*.2);
+  if(i!=cur){cur=i;L.forEach((l,k)=>k==i?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+   if(i>=0){clearTimeout(ft);rail.classList.add('flash');ft=setTimeout(()=>rail.classList.remove('flash'),1500)}}};
+ addEventListener('scroll',()=>{q||(q=requestAnimationFrame(tick))},{passive:true});addEventListener('resize',tick);tick()}
+
 // Videos: one clear play button, then normal controls
 all('.vid').forEach(v=>{const m=v.querySelector('video');m.controls=false;
  const b=document.createElement('button');b.className='play';b.innerHTML='<span>Play demo</span>';b.setAttribute('aria-label','Play: '+m.getAttribute('aria-label'));
  b.onclick=()=>{b.remove();m.controls=true;m.play();m.focus()};v.append(b)});
 }
 </script>
+<script type="module" src="js/scenes.js"></script>
 </body>
 </html>
